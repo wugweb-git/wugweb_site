@@ -2,6 +2,12 @@
 
 ## [0.3.1] 2026-11-19
 
+### 2026-12-07 (status lines corrected, no version change)
+
+- `SKILL.md`, `README.md` and `references/corpus.md` said no samples had been supplied and the ledger was empty. Seven samples are on file and none is counted; the three files now say so and point to `stats/README.md`.
+- `SKILL.md` lists `references/confidence-standard.md`, `references/persona.md`, `references/digital-twin-source.md` and `stats/` in its files table, and the confidence section points to the standard.
+- `README.md` status gives the eval run of 2026-11-19 (28 of 30 expectations met, five cases waiting on samples).
+
 ### 2026-12-07 (owner: connect the persona system, and show growth per ingestion and current stats)
 
 - New `scripts/persona.mjs`. `import <snapshot.json>` reads one snapshot of the owner's persona from outside the repository and takes in only the parts about writing: voice words, sentence and punctuation measures, directness, formality, verbosity, abstraction and urgency. How he decides and any summary of him as a person are left where they are. Everything taken is a candidate; no rule is added.

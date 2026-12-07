@@ -73,7 +73,7 @@ What is confirmed and what is not:
 
 - Codex and Roo Code document that a linked skill folder is followed. Cursor, Copilot, Gemini CLI and Windsurf do not say. Cursor and Copilot also read `.claude/skills/`, which is a real folder, so they do not depend on the link. If Gemini CLI or Windsurf does not follow the link, copy the folder as in the right-hand column.
 - The marketplace file passes `claude plugin validate`. Installing from it has not been tried from a second machine.
-- The repository is private. Another person needs access to it before any of the above works for them.
+- The repository is public, so anyone can install from it.
 - The skill names follow the Agent Skills naming rule: lowercase letters, digits and hyphens, the same as the folder name.
 
 ## Eval results

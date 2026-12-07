@@ -24,7 +24,7 @@ rules, says the voice is not calibrated, and keeps confidence low.
 | `references/voice.md` | Voice rules with labels; slots waiting on samples | yes |
 | `references/modes.md` | One section per mode; all waiting on samples | yes |
 | `references/words.md` | Word lists, spelling list, proper nouns the check reads | yes |
-| `references/corpus.md` | The calibration ledger; empty | yes |
+| `references/corpus.md` | The calibration ledger: samples and owner rulings | yes |
 | `references/handoff.md` | The contract with the other skills | yes |
 | `references/blind-test.md` | How to run and score the blind test | yes |
 | `references/standing-rules.md` | Marked copy of the owner's standing rules, so the single-file build works outside the repo; the home is `docs/skills/STANDING-RULES.md` | copy only, test-checked |
@@ -99,9 +99,11 @@ node scripts/build.mjs --check
 
 ## Status
 
-Structure and method only. Every voice and mode rule is waiting on the owner's
-writing samples. The evals are written; the four case folders have been run
-once, the older `evals.json` set has not.
+Six rules are confirmed and always applied. Seven samples are on file and none
+is yet counted, so every mode reports low confidence; `stats/README.md` has the
+current numbers. Nine of the fourteen cases in `evals/evals.json` were run on
+2026-11-19 (28 of 30 expectations met, none failed); the other five wait on
+samples. Results are in `evals/RESULTS.md`.
 
 ## Licence
 

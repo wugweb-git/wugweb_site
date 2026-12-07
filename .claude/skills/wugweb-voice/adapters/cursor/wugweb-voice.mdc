@@ -12,12 +12,13 @@ Wugweb and Vedanshu write in one voice, because Vedanshu is the author of Wugweb
 
 ## Status: read this first
 
-Version 0.3.1 is structure only. The owner has supplied no writing samples yet, so no rule drawn from samples exists. What works today:
+Seven samples are on file, none yet marked as the owner's unedited writing, so none counts and no rule drawn from samples exists. `stats/README.md` has the numbers. What works today:
 
 - The fixed owner rules (below). They are confirmed and always on.
 - The voice check method, with its mechanical parts in `scripts/check.mjs`.
-- The calibration ledger in `references/corpus.md`, empty.
-- The mode list in `references/modes.md`, every mode waiting on samples.
+- The ledger in `references/corpus.md`: samples and rulings.
+- The persona snapshot in `references/persona.md`: candidates only.
+- The mode list in `references/modes.md`, every mode at low.
 
 What does not work yet: writing or rewriting "in the voice" beyond the fixed rules. When asked to do that, apply the fixed rules, say plainly that the voice is not calibrated, and give confidence as low. Never fill the gap from helper skills, from the draft wugweb-work section 5 or from general good-writing advice. Those are candidates until the owner rules on them.
 
@@ -52,8 +53,6 @@ These come from the owner's standing rules, not from samples. They apply to all 
 3. No em or en dashes in visible copy. Write ranges out ("3 to 5").
 4. Never invent a number, quote or fact. A claim needs a screen, a sourced number or a named fact.
 5. No filler words. Which words count is waiting on his ruling; until then raise candidates, never remove them (`references/words.md`).
-
-Internal documents are not visible copy, but this skill's own files follow the same rules so the export stays clean.
 
 ## Rule labels
 
@@ -91,7 +90,7 @@ Run this on any draft before it is posted or published. The check proposes; it n
 - **needs revision**: flags with proposed wording, nothing untraced.
 - **fail**: any untraced number, quote or fact, or any changed client word.
 
-Confidence is high, medium or low. Always give the evidence with it: samples in use, pooled words, how many are unedited, whether the features held steady when the last sample was added, and the latest blind test result with its number of items.
+Confidence is high, medium or low, set per mode by `references/confidence-standard.md`. Always give the evidence with it: samples in use, pooled words, how many are unedited, whether the features held steady when the last sample was added, and the latest blind test result with its number of items.
 
 - **low** when the mode has fewer than three unedited samples in use in `references/corpus.md`, or its features are still moving. That is every mode today. Short modes (chat, captions) may stay low; pool their samples rather than force rules.
 - **medium** when the mode has at least three unedited samples, its features held steady, and the rules applied are observed.
@@ -144,7 +143,11 @@ When a piece is published, `wugweb-work` records who reviewed it and took editor
 | `references/voice.md` | Voice rules with labels; slots waiting on samples |
 | `references/modes.md` | One section per mode; all waiting on samples |
 | `references/words.md` | Confirmed and candidate word lists, spelling list, proper nouns |
-| `references/corpus.md` | The calibration ledger; empty |
+| `references/corpus.md` | The calibration ledger: samples and owner rulings |
+| `references/confidence-standard.md` | How confidence is set per mode |
+| `references/persona.md` | Generated: persona candidates |
+| `references/digital-twin-source.md` | A supplied plan document and its candidates |
+| `stats/` | Generated: current numbers and growth |
 | `references/handoff.md` | The contract with other skills |
 | `references/blind-test.md` | How to run and score the blind test; evidence behind the thresholds |
 | `references/tooling.md` | The only file that names tools, vendors and helper skills |
@@ -159,9 +162,9 @@ When a piece is published, `wugweb-work` records who reviewed it and took editor
 
 ## Works outside Claude
 
-The folder is a standard Agent Skill, so any agent that reads `SKILL.md` loads it as it is: Claude (installed, or at `.claude/skills/wugweb-voice/`), Cursor and Codex. This file carries the fixed rules, the labels and the voice check, so it stands alone where reference files are not loaded. Reference files are plain Markdown; scripts are plain Node with no packages; helpers are optional.
+The folder is a standard Agent Skill, so any agent that reads `SKILL.md` loads it as it is. This file carries the fixed rules, the labels and the voice check, so it stands alone. Scripts are plain Node with no packages; helpers are optional.
 
-`scripts/build.mjs` compiles the portable files: `AGENTS.md`, the `adapters/`, `agents/openai.yaml` and `export/wugweb-voice.md`. Edit the sources, not the output. Every generated file leaves out the corpus ledger.
+`scripts/build.mjs` compiles the portable files. Edit the sources, not the output. Every generated file leaves out the corpus ledger.
 
 ## Never
 
