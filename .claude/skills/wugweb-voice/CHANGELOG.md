@@ -2,6 +2,15 @@
 
 ## [0.3.1] 2026-11-19
 
+### 2026-12-07 (owner: connect the persona system, and show growth per ingestion and current stats)
+
+- New `scripts/persona.mjs`. `import <snapshot.json>` reads one snapshot of the owner's persona from outside the repository and takes in only the parts about writing: voice words, sentence and punctuation measures, directness, formality, verbosity, abstraction and urgency. How he decides and any summary of him as a person are left where they are. Everything taken is a candidate; no rule is added.
+- New generated `references/persona.md`, and `stats/README.md` with `stats/current.json` and `stats/ingestions.jsonl`: where the skill stands, confidence by mode, output measures (test expectations met, and how often he accepted what the persona produced), and one row per ingestion with the change since the last.
+- First ingestion recorded for 2026-12-07.
+- New `references/confidence-standard.md` (owner, 2026-12-07): one standard shared with the persona system. Confidence is per kind of piece, tied to the count of his own examples, at three levels. An overall figure is never shown as the confidence of his voice.
+- Ruling R-010 (owner, 2026-12-07): Wugweb and the owner are the same, with the same voice and tone. Candidate C-15 (a separate studio persona) is rejected.
+- The seven samples and rulings R-007 to R-009 that another session added on 2026-12-02 are committed with this change.
+
 Raised from the locked 0.3.0 on the owner's word of 2026-11-19 ("Version numbers are unchanged ... fix").
 
 - Packaging for use in any agent (owner, 2026-11-19): `LICENSE` (MIT), `LESSONS.md` (what the skill learns from use, and which rule each lesson changed), a link under `.agents/skills/` so Codex and the other agents that read the Agent Skills layout load this folder, and an entry in the plugin marketplace file. No rule of the skill changed in this release.

@@ -107,4 +107,12 @@ Cloudflare
 GPT
 Cursor
 Claude
+Strategy
+Brand
+Experience
+Engineering
+Growth
+Operations
 ```
+
+The six service names are proper nouns when they name the service, for example "your Brand service" (owner, R-007, 2026-12-02). As ordinary words they stay lower case.

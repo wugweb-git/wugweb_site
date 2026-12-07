@@ -43,6 +43,8 @@ These are held for the owner. Nothing below was changed in this skill.
 | Rules without samples | Sets attributes and examples up front | No rule drawn from samples exists until the owner supplies samples; a candidate is never applied as a rule | Every item stays a candidate |
 | Banned words | Names three words to avoid | "seamless" is already a candidate; none of the three is confirmed | They sit in the candidate list of `words.md` and are reported as questions, never removed from a draft |
 
+Settled 2026-12-07: the owner restated that Wugweb and he are the same, with the same voice and tone (ruling R-010 in `corpus.md`). The first row above is closed and candidate C-15 is rejected.
+
 ## What the document holds that is not voice
 
 Listed so nothing in it is lost. None of it was adopted here, because it is not this skill's matter, and several points differ from decisions the owner has since made. Each is for the owner to rule on in the skill it belongs to.

@@ -12,6 +12,13 @@ This file is left out of the single-file export.
 
 | ID | What | Context | Mode | Date written | Supplied by owner on | Location | Status | Notes | Words | Edit status | Others' words removed | Held back | Used in |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S-001 | draft: old Strategy service page copy (hero, intro, capabilities, approach, CTA) | public page | card | before 2026-12-02 (older Framer era wording, exact date unknown) | 2026-12-02 | test.wugweb.com page 20, backup `~/svc2026/backup-20261202-180825/strategy.html` on the test server | in use | Named by the owner on 2026-12-02 ("learn the old ones"). Replaced on the page by 2026 copy the same day | 193 | unconfirmed (ask owner: unedited, edited by others or AI-assisted?) | none present | no | none yet |
+| S-002 | draft: old Brand service page copy | public page | card | before 2026-12-02 | 2026-12-02 | test.wugweb.com page 21, backup `brand.html` in the same folder | in use | As S-001 | 203 | unconfirmed (ask owner) | none present | no | none yet |
+| S-003 | draft: old Experience service page copy | public page | card | before 2026-12-02 | 2026-12-02 | test.wugweb.com page 22, backup `experience.html` in the same folder | in use | As S-001. Calls the service "Experience Design", which the owner says is the old name (R-007) | 214 | unconfirmed (ask owner) | none present | no | none yet |
+| S-004 | draft: old Engineering service page copy | public page | card | before 2026-12-02 | 2026-12-02 | test.wugweb.com page 23, backup `engineering.html` in the same folder | in use | As S-001. Holds an unsourced "50 milliseconds" claim, so it is never used as a fact source | 182 | unconfirmed (ask owner) | none present | no | none yet |
+| S-005 | draft: old Growth service page copy | public page | card | before 2026-12-02 | 2026-12-02 | test.wugweb.com page 24, backup `growth.html` in the same folder | held back | As S-001. Held back for the blind test (one in five) | 185 | unconfirmed (ask owner) | none present | yes | none |
+| S-006 | draft: old Operations service page copy | public page | card | before 2026-12-02 | 2026-12-02 | test.wugweb.com page 25, backup `operations.html` in the same folder | in use | As S-001 | 182 | unconfirmed (ask owner) | none present | no | none yet |
+| S-007 | draft: "Wugweb_Services 2026" source document for the six service pages | formal | formal | 2026 | 2026-12-02 | Published Google Doc (owner's link in the 2026-12-02 session); local copy `/Users/abcom/Documents/VS/wugweb artworks/Wugweb_Services 2026.md` | in use | Owner: three versions merged, including the old Framer copy; a reference, not a script. Holds hype phrasing (empower, unlock, "not just") that was cut on the pages | 7775 (whole document, includes headings and lists) | unconfirmed (ask owner; likely partly AI-assisted) | none present | no | none yet |
 
 Field meanings:
 
@@ -40,6 +47,10 @@ Edits he makes to drafted copy, and his rulings on candidates. Each becomes a co
 | R-004 | 2026-11-16 | Working preferences stay in project instructions and Claude memory, not in this skill | Scope | wugweb-voice session |
 | R-005 | 2026-11-16 | Translated copy is out of scope for now | Scope; see `modes.md` | wugweb-voice session |
 | R-006 | 2026-11-19 | Samples are shared while using the skills: pieces the owner supplies or approves as work is made, never from chat | Corpus provenance | owner |
+| R-007 | 2026-12-02 | "Experience Design" is the old name; the service is now "Experience". The six services (Strategy, Brand, Experience, Engineering, Growth, Operations) are framed as impact based | Service names kept as proper nouns in copy; see `words.md` | wugweb-work service pages session |
+| R-008 | 2026-12-02 | No em dashes and no AI-sounding phrasing in page copy ("no dashes and other ai text"). Applied by cutting "not just", "it's about", "unlock", "bespoke", "intelligent" from the service pages | Supports V-03 and V-05; the cut words stay candidates in `words.md` until he rules on each | same session |
+| R-009 | 2026-12-02 | A supplied source document is a reference: copy may depart from it, and each departure is reported to him | Handoff behaviour, not a voice rule | same session |
+| R-010 | 2026-12-07 | "wugweb and Vedanshu are same. same voice and tone." Said when asked whether the skill and his persona system should share one standard | V-06 one voice, restated. Settles candidate C-15 (a separate studio persona): rejected | coordinator session |
 
 ## Not calibration
 

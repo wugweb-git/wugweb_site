@@ -29,6 +29,11 @@ rules, says the voice is not calibrated, and keeps confidence low.
 | `references/blind-test.md` | How to run and score the blind test | yes |
 | `references/standing-rules.md` | Marked copy of the owner's standing rules, so the single-file build works outside the repo; the home is `docs/skills/STANDING-RULES.md` | copy only, test-checked |
 | `references/digital-twin-source.md` | Record of the digital-twin plan document the owner supplied: what was taken as candidates, where it disagrees with settled rulings, what in it is not voice | yes |
+| `references/confidence-standard.md` | The one standard for confidence about the owner's writing, shared with his persona system: per kind of piece, tied to the number of his own examples | yes |
+| `references/persona.md` | Generated: the writing parts of the owner's persona, taken in as candidates. Never edited by hand | no, generated |
+| `stats/README.md` | Generated: where the skill stands, confidence by mode, output measures, and growth per ingestion | no, generated |
+| `stats/ingestions.jsonl`, `stats/current.json` | The ingestion log and the current numbers behind that page | no, generated |
+| `scripts/persona.mjs` | Takes in a persona snapshot and writes the stats; `stats` alone recomputes them | yes |
 | `references/tooling.md` | The only file that names tools and helper skills | yes |
 | `scripts/check.mjs` | Mechanical voice check | yes |
 | `scripts/test.mjs` | Self-test on the fixtures and the skill's own files | yes |
