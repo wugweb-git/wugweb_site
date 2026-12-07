@@ -13,6 +13,8 @@
 //                                      manifest and check. Add --home to link the skills for every project
 //                                      on this machine (~/.agents/skills)
 //   node scripts/skills.mjs all        build, link, manifest, check, package
+//   node scripts/skills.mjs mirror <path>   copy the skills, their docs and packages into another
+//                                      repository, laid out for it (one way; commits nothing)
 //
 // The master copy of a skill is .claude/skills/<name>/. Nothing here copies a
 // skill's content to a second place: other agents reach the same folder through
@@ -295,11 +297,80 @@ function sync() {
   if (attention) process.exitCode = 1;
 }
 
+/**
+ * Copy the skill system into another repository, laid out for that repository.
+ * One way only: this repository is where skills are edited until the owner moves
+ * the master. The copy is built from the last commit, never from the working
+ * folder, and replaces the target folders whole, so a file removed here is
+ * removed there. It commits and pushes nothing.
+ *
+ *   skills/wugweb/<name>/          each skill, byte for byte (three levels deep, so each
+ *                                  skill's own scripts still find docs/skills/ at the root)
+ *   docs/skills/                   plans, standing rules, model and secrets notes, the guide
+ *   skills/packages/               the packaged zips and Claude app files, with checksums
+ *   .claude-plugin/marketplace.json  the same list, pointing at skills/wugweb/<name>
+ *   .agents/skills/<name>          links for agents that read that folder
+ *   skills/README.md               what is here and where it came from
+ */
+function mirror() {
+  const target = process.argv[3];
+  if (!target || !existsSync(join(target, '.git'))) { console.error('Usage: node scripts/skills.mjs mirror <path to the other repository>'); process.exit(2); }
+  const dirty = git(['status', '--porcelain', '--', '.claude/skills', 'docs/skills', 'dist-skills']);
+  if (dirty) { console.error('Not mirrored: skills, their docs or their packages have uncommitted changes here. Commit first.'); process.exit(1); }
+  const sha = git(['log', '-1', '--format=%h', '--', '.claude/skills', 'docs/skills', 'dist-skills']);
+  const date = git(['log', '-1', '--format=%cs', sha]);
+  const origin = (git(['remote', 'get-url', 'origin']) || '').replace(/\.git$/, '');
+  const put = (from, to) => {
+    const dest = join(target, to);
+    rmSync(dest, { recursive: true, force: true }); mkdirSync(dest, { recursive: true });
+    execFileSync('sh', ['-c', 'git archive "$1" | tar -x -C "$2"', 'sh', `${sha}:${from}`, dest], { cwd: ROOT });
+  };
+  for (const n of names) put(`.claude/skills/${n}`, `skills/wugweb/${n}`);
+  put('docs/skills', 'docs/skills');
+  put('dist-skills', 'skills/packages');
+  const mp = JSON.parse(readFileSync(join(ROOT, '.claude-plugin', 'marketplace.json'), 'utf8'));
+  for (const pl of mp.plugins) pl.source = `./skills/wugweb/${pl.name}`;
+  mkdirSync(join(target, '.claude-plugin'), { recursive: true });
+  writeFileSync(join(target, '.claude-plugin', 'marketplace.json'), JSON.stringify(mp, null, 2) + '\n');
+  const agents = join(target, '.agents', 'skills');
+  mkdirSync(agents, { recursive: true });
+  for (const n of names) { rmSync(join(agents, n), { recursive: true, force: true }); symlinkSync(`../../skills/wugweb/${n}`, join(agents, n)); }
+  const rows = names.map((n) => { const s = read(n); return `| [\`${n}\`](wugweb/${n}/) | ${s.fm.version || '?'} | ${JSON.parse(readFileSync(join(s.dir, 'metadata.json'), 'utf8')).abstract.split('. ')[0]}. | [plan](../docs/skills/${n}/PLAN.md) | [zip](packages/${n}-${s.fm.version}.zip), [Claude app](packages/${n}.skill) |`; });
+  const readme = ['# Wugweb skills', '',
+    'The Wugweb skill system: seven skills, one job each. Every skill is a complete package that works alone, in Claude and in the other mainstream coding agents.', '',
+    '| Skill | Version | What it does | Plan | Download |', '|---|---|---|---|---|', ...rows, '',
+    '## Where things are in this repository', '',
+    '| What | Where |', '|---|---|',
+    '| Each skill | `skills/wugweb/<name>/` |',
+    '| Plans, the owner\'s standing rules, model and secrets notes, the full guide | `docs/skills/` |',
+    '| Packaged zips and Claude app files, with checksums | `skills/packages/` |',
+    '| The marketplace file | `.claude-plugin/marketplace.json` |',
+    '| Links for agents that read the Agent Skills layout | `.agents/skills/<name>` |', '',
+    '## Install', '',
+    '| Agent | How |', '|---|---|',
+    '| Claude Code | `claude plugin marketplace add wugweb-git/Kits`, then `claude plugin install <skill>@wugweb-skills` |',
+    '| Claude app | Upload `skills/packages/<name>.skill` under Settings, Plugins |',
+    '| Codex, Gemini CLI, Windsurf, Roo Code | Copy `skills/wugweb/<name>/` to `.agents/skills/<name>/` in a project, or to `~/.agents/skills/<name>/` for every project |',
+    '| Cursor | Copy the folder to `.cursor/skills/<name>/`, or use the rule in the skill\'s `adapters/cursor/` |',
+    '| GitHub Copilot | Copy the folder to `.github/skills/<name>/` |',
+    '| A custom GPT or a ChatGPT project | Paste the skill\'s `adapters/chatgpt/instructions.md` and upload its `AGENTS.md` |',
+    '| Any other model | Paste the skill\'s `export/<name>.md` |', '',
+    'The full guide, with what is confirmed for each agent and the eval results, is `docs/skills/README.md`.', '',
+    '## Where this copy comes from', '',
+    `This folder is a copy of the skill system as it stood at commit \`${sha}\` (${date}) of ${origin}, where the skills are edited for now. It is written by \`node scripts/skills.mjs mirror\` in that repository. Do not edit a skill here: the next copy replaces these folders whole.`, '',
+    'Inside the skills and in `docs/skills/`, paths are written for that repository. Read `.claude/skills/<name>/` as `skills/wugweb/<name>/` here, and `dist-skills/` as `skills/packages/`. The command `node scripts/skills.mjs` exists only there.', '',
+    'The other folders under `skills/` (`accessibility`, `design-system`, `frontend`, `release`, `security`, `testing`, `wordpress`) are this repository\'s own and are not touched by the copy.', ''].join('\n');
+  writeFileSync(join(target, 'skills', 'README.md'), readme);
+  console.log(`mirrored ${names.length} skills, docs/skills and the packages from ${sha} into ${target}`);
+  console.log('Review the changes there, then commit and push them yourself.');
+}
+
 if (cmd === 'check') check();
 else if (cmd === 'sync') sync();
 else if (cmd === 'build') build();
 else if (cmd === 'link') link();
 else if (cmd === 'manifest') manifest();
 else if (cmd === 'package') pack();
+else if (cmd === 'mirror') mirror();
 else if (cmd === 'all') { build(); link(); manifest(); check(); if (!process.exitCode) pack(); }
-else { console.error('Usage: node scripts/skills.mjs check | sync [--home] | build | link | manifest | package | all'); process.exit(2); }
+else { console.error('Usage: node scripts/skills.mjs check | sync [--home] | build | link | manifest | package | mirror <path> | all'); process.exit(2); }
